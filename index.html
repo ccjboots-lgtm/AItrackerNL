@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valtech NL — AI Initiatieven</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#171717;--off:#F3F2EF;--warm:#E8E6E0;
+  --red:#FF595A;--mid:#6B6B68;--light:#C8CAC2;
+  --border:#DDDBD5;--white:#FFFFFF;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;background:var(--off);color:var(--black);font-size:14px;line-height:1.6;min-height:100vh}
+
+/* ── NAV ── */
+nav{background:var(--black);display:flex;align-items:center;padding:0 2rem;height:52px;position:sticky;top:0;z-index:100;gap:0}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:2rem}
+.nav-brand{font-size:13px;font-weight:700;color:var(--white)}
+.nav-sep{color:#444;margin:0 6px;font-size:12px}
+.nav-sub{font-size:12px;color:#777}
+.nav-tabs{display:flex;height:52px;flex:1}
+.nav-tab{padding:0 18px;font-size:12px;color:#777;cursor:pointer;border:none;background:none;height:100%;border-bottom:2px solid transparent;transition:all 0.12s;white-space:nowrap;letter-spacing:0.02em}
+.nav-tab:hover{color:var(--white)}
+.nav-tab.active{color:var(--white);border-bottom-color:var(--red)}
+.nav-search-wrap{margin-left:auto;display:flex;align-items:center;gap:8px}
+.nav-search{
+  background:#2A2A2A;border:0.5px solid #3A3A3A;color:var(--white);
+  padding:6px 12px;font-size:12px;width:220px;outline:none;
+  font-family:inherit;letter-spacing:0.01em;
+}
+.nav-search::placeholder{color:#555}
+.nav-search:focus{border-color:#555;background:#333}
+.nav-search-icon{color:#555;font-size:13px;position:absolute;right:8px}
+
+/* ── PAGES ── */
+.page{display:none;animation:fadeIn 0.18s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.wrap{max-width:1060px;margin:0 auto;padding:2.5rem 1.5rem 5rem}
+
+/* ── JOURNEY STATUS ── */
+.status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.badge{display:inline-flex;align-items:center;font-size:10px;font-weight:600;letter-spacing:0.05em;padding:3px 8px;white-space:nowrap;text-transform:uppercase;border:0.5px solid var(--border);background:var(--white);gap:5px}
+.badge::before{content:'';width:5px;height:5px;border-radius:50%}
+.b-idee{color:#9B9B96}.b-idee::before{background:#9B9B96}
+.b-ontwikkeling{color:var(--black)}.b-ontwikkeling::before{background:var(--black)}
+.b-pilot{color:var(--red)}.b-pilot::before{background:var(--red)}
+.b-live{color:#2D7A2D;border-color:#C8DFC8;background:#F2FAF2}.b-live::before{background:#2D7A2D}
+.b-hold{color:var(--light)}.b-hold::before{background:var(--light)}
+
+/* ── DIMENSION BADGE ── */
+.dim-badge{font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:2px 8px;border:0.5px solid transparent}
+.dim-extern{background:var(--black);color:var(--white)}
+.dim-intern{background:var(--red);color:var(--white)}
+
+/* ── OVERVIEW PAGE ── */
+.hero{background:var(--black);margin:-2.5rem -1.5rem 0;padding:3.5rem 2rem 2.5rem}
+.hero-eye{font-size:10px;letter-spacing:0.12em;color:#555;text-transform:uppercase;margin-bottom:14px}
+.hero-h1{font-size:38px;font-weight:700;line-height:1.1;color:var(--white);max-width:660px}
+.hero-h1 em{font-style:normal;color:var(--red)}
+.hero-rule{width:44px;height:3px;background:var(--red);margin:20px 0}
+.hero-sub{font-size:14px;color:#777;max-width:540px;line-height:1.7}
+
+.stats-row{display:flex;background:var(--black);margin:0 -1.5rem;border-top:1px solid #2A2A2A}
+.stat{padding:1.5rem 2rem 2rem;border-right:1px solid #2A2A2A;flex:1}
+.stat:last-child{border-right:none}
+.stat-n{font-size:32px;font-weight:700;color:var(--white);line-height:1}
+.stat-l{font-size:10px;color:#555;margin-top:4px;letter-spacing:0.08em;text-transform:uppercase}
+
+.gap{height:2.5rem}
+
+/* Dimensie cards */
+.dim-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:0.5px solid var(--border);margin-bottom:2.5rem}
+.dim-card{background:var(--white);padding:28px 28px 24px;cursor:pointer;transition:background 0.12s}
+.dim-card:hover{background:#FAFAF8}
+.dc-eye{font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:12px}
+.dc-title{font-size:20px;font-weight:700;margin-bottom:6px}
+.dc-sub{font-size:12px;color:var(--mid);font-style:italic;margin-bottom:14px;line-height:1.5}
+.dc-desc{font-size:13px;color:var(--mid);line-height:1.65;margin-bottom:20px}
+.dc-div{height:0.5px;background:var(--border);margin-bottom:16px}
+.dc-counts{display:flex;gap:24px}
+.dc-cn{font-size:22px;font-weight:700}
+.dc-cl{font-size:10px;color:var(--mid);margin-top:2px;letter-spacing:0.02em}
+.dc-cta{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;color:var(--red);cursor:pointer;border:none;background:none;padding:0;margin-top:18px;letter-spacing:0.06em;text-transform:uppercase}
+.dc-cta:hover{opacity:0.7}
+
+/* Journey visualisatie */
+.journey-section{margin-bottom:2.5rem}
+.sec-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.sec-label{font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--mid)}
+.sec-link{font-size:10px;color:var(--mid);cursor:pointer;border:none;background:none;text-transform:uppercase;letter-spacing:0.06em;font-weight:600}
+.sec-link:hover{color:var(--black)}
+
+/* ── JOURNEY VISUALISATIE ── */
+.journey-visual{margin-bottom:2.5rem;background:var(--white);border:0.5px solid var(--border);padding:28px 28px 24px}
+.journey-track{display:flex;align-items:flex-start;position:relative;gap:0}
+.journey-step{flex:1;position:relative;display:flex;flex-direction:column;align-items:center}
+/* Connecting line between steps */
+.journey-step:not(:last-child)::after{
+  content:'';position:absolute;top:18px;left:50%;
+  width:100%;height:2px;background:var(--border);z-index:0;
+}
+.journey-step.has-items:not(:last-child)::after{background:var(--black)}
+/* Node circle */
+.jn-circle{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--off);border:2px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;color:var(--mid);
+  position:relative;z-index:1;cursor:pointer;transition:all 0.15s;
+  flex-shrink:0;
+}
+.journey-step.has-items .jn-circle{background:var(--black);border-color:var(--black);color:var(--white)}
+.journey-step.has-items .jn-circle:hover{background:#333;border-color:#333}
+.journey-step.active-filter .jn-circle{background:var(--red);border-color:var(--red);color:var(--white)}
+/* Label below node */
+.jn-label{font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--mid);margin-top:10px;text-align:center;line-height:1.3}
+.journey-step.has-items .jn-label{color:var(--black)}
+.journey-step.active-filter .jn-label{color:var(--red)}
+/* Count below label */
+.jn-count{font-size:20px;font-weight:700;color:var(--black);margin-top:4px;text-align:center}
+.journey-step:not(.has-items) .jn-count{color:var(--light)}
+/* Initiative dots below */
+.jn-dots{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:10px;min-height:14px;padding:0 4px}
+.jn-dot{width:8px;height:8px;border-radius:50%;cursor:pointer;transition:transform 0.1s}
+.jn-dot:hover{transform:scale(1.4)}
+.jn-dot.dot-extern{background:var(--black)}
+.jn-dot.dot-intern{background:var(--red)}
+
+/* Recent */
+.recent-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1px;background:var(--border);border:0.5px solid var(--border)}
+.rec-card{background:var(--white);padding:16px 18px;cursor:pointer;transition:background 0.1s}
+.rec-card:hover{background:#FAFAF8}
+.rec-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px}
+.rec-title{font-size:13px;font-weight:700;line-height:1.35}
+.rec-cats{display:flex;gap:5px;margin-bottom:8px;flex-wrap:wrap}
+.rec-desc{font-size:12px;color:var(--mid);line-height:1.5}
+
+/* ── INITIATIEVEN PAGE ── */
+.init-toolbar{display:flex;align-items:center;gap:1.5rem;margin-bottom:2rem;flex-wrap:wrap}
+.init-toolbar h1{font-size:28px;font-weight:700;margin-right:auto}
+.filter-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.filter-label{font-size:10px;color:var(--mid);letter-spacing:0.06em;text-transform:uppercase;margin-right:2px}
+.filter{padding:5px 12px;font-size:10px;font-weight:700;cursor:pointer;border:0.5px solid var(--border);color:var(--mid);background:var(--white);transition:all 0.12s;user-select:none;text-transform:uppercase;letter-spacing:0.05em}
+.filter:hover{background:var(--warm)}
+.filter.on{background:var(--black);color:var(--white);border-color:var(--black)}
+.filter-sep{width:1px;height:18px;background:var(--border);margin:0 4px}
+
+.detail-panel{background:var(--white);border:0.5px solid var(--border);padding:1.75rem 2rem;margin-bottom:1.5rem;display:none}
+.detail-panel.open{display:block}
+.dp-hdr{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.25rem}
+.dp-top-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.dp-title{font-size:22px;font-weight:700;line-height:1.2}
+.dp-close{font-size:10px;color:var(--mid);cursor:pointer;padding:5px 12px;border:0.5px solid var(--border);background:var(--off);white-space:nowrap;margin-left:1rem;flex-shrink:0;text-transform:uppercase;letter-spacing:0.05em;font-weight:700}
+.dp-close:hover{color:var(--black)}
+.dp-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--border);margin-bottom:1.5rem}
+.dp-meta{background:var(--off);padding:12px 16px}
+.dp-meta-l{font-size:9px;letter-spacing:0.1em;color:var(--light);text-transform:uppercase;margin-bottom:4px}
+.dp-meta-v{font-size:13px;font-weight:600}
+.dp-body{font-size:13px;color:var(--mid);line-height:1.8;margin-bottom:1.25rem}
+.dp-section{margin-bottom:1.25rem}
+.dp-section-l{font-size:9px;letter-spacing:0.1em;color:var(--mid);text-transform:uppercase;margin-bottom:8px;padding-bottom:8px;border-bottom:0.5px solid var(--border)}
+.dp-section p{font-size:13px;color:var(--black);line-height:1.65}
+.dp-deck-link{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--red);text-decoration:none;text-transform:uppercase;letter-spacing:0.05em;padding:10px 16px;border:1px solid var(--red);margin-top:0.5rem}
+.dp-deck-link:hover{background:var(--red);color:var(--white)}
+.dp-deck-none{font-size:12px;color:var(--light);font-style:italic}
+
+/* Status groepen */
+.status-group{margin-bottom:2.5rem}
+.sg-hdr{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--black);padding-bottom:8px;margin-bottom:12px}
+.sg-title{font-size:13px;font-weight:700}
+.sg-count{font-size:11px;color:var(--mid)}
+.sg-desc{font-size:11px;color:var(--light);margin-left:auto}
+
+.icard-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1px;background:var(--border)}
+.icard{background:var(--white);padding:18px 20px;cursor:pointer;transition:background 0.1s;border:0.5px solid transparent}
+.icard:hover{background:#FAFAF8}
+.icard-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:10px}
+.icard-badges{display:flex;gap:5px;flex-wrap:wrap}
+.icard-title{font-size:13px;font-weight:700;line-height:1.4;margin-bottom:6px}
+.icard-desc{font-size:12px;color:var(--mid);line-height:1.55;margin-bottom:10px}
+.icard-domain{font-size:10px;color:var(--light);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:10px}
+.icard-more{font-size:10px;color:var(--red);font-weight:700;text-transform:uppercase;letter-spacing:0.05em}
+
+/* ── LEEG STAAT ── */
+.empty-state{padding:3rem 2rem;text-align:center;color:var(--mid);font-size:13px;background:var(--white);border:0.5px solid var(--border)}
+.empty-state strong{display:block;font-size:15px;color:var(--black);margin-bottom:6px}
+
+@media(max-width:680px){
+  .dim-grid{grid-template-columns:1fr}
+  .dp-grid{grid-template-columns:1fr 1fr}
+  .stats-row{flex-wrap:wrap}
+  nav{padding:0 1rem}
+  .wrap{padding:1.5rem 1rem 4rem}
+  .hero,.stats-row{margin-left:-1rem;margin-right:-1rem;padding-left:1rem;padding-right:1rem}
+  .journey-visual{padding:16px}
+  .journey-track{flex-wrap:wrap;gap:16px}
+  .journey-step::after{display:none}
+  .nav-search-wrap{display:none}
+}
+
+/* ── DIM TABS ── */
+.dim-tabs{background:var(--white);border-bottom:1px solid var(--border);position:sticky;top:52px;z-index:90}
+.dim-tab-wrap{max-width:1060px;margin:0 auto;padding:0 1.5rem;display:flex;gap:0}
+.dim-tab{
+  padding:0 24px;height:48px;font-size:12px;font-weight:600;
+  color:var(--mid);cursor:pointer;border:none;background:none;
+  border-bottom:2px solid transparent;transition:all 0.12s;
+  letter-spacing:0.02em;display:flex;align-items:center;gap:8px;
+  white-space:nowrap;
+}
+.dim-tab:hover{color:var(--black)}
+.dim-tab.active{color:var(--black);border-bottom-color:var(--black)}
+.dim-tab[data-dim="extern"].active{border-bottom-color:var(--black);color:var(--black)}
+.dim-tab[data-dim="intern"].active{border-bottom-color:var(--red);color:var(--red)}
+.dim-tab[data-dim="all"].active{border-bottom-color:var(--black);color:var(--black)}
+.dt-count{
+  font-size:10px;font-weight:700;background:var(--off);
+  color:var(--mid);padding:2px 7px;border-radius:100px;
+  min-width:22px;text-align:center;
+}
+.dim-tab[data-dim="extern"].active .dt-count{background:var(--black);color:var(--white)}
+.dim-tab[data-dim="intern"].active .dt-count{background:var(--red);color:var(--white)}
+.dim-tab[data-dim="all"].active .dt-count{background:var(--black);color:var(--white)}
+
+/* ── DOMAIN SUB TABS ── */
+.domain-tabs{display:flex;gap:0;margin-bottom:0}
+.domain-tab{
+  padding:10px 18px;font-size:11px;font-weight:600;color:var(--mid);
+  cursor:pointer;border:none;background:none;border-bottom:2px solid transparent;
+  transition:all 0.12s;letter-spacing:0.03em;text-transform:uppercase;
+}
+.domain-tab:hover{color:var(--black)}
+.domain-tab.active{color:var(--red);border-bottom-color:var(--red)}
+
+/* ── STATUS BAR ── */
+.status-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:1.75rem}
+.filter-label{font-size:10px;color:var(--light);letter-spacing:0.06em;text-transform:uppercase;margin-right:4px}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">
+    <svg width="18" height="18" viewBox="0 0 40 40" fill="none">
+      <path d="M20 4L20 36M4 20L36 20M7.5 7.5L32.5 32.5M32.5 7.5L7.5 32.5" stroke="white" stroke-width="3.5" stroke-linecap="round"/>
+    </svg>
+    <span class="nav-brand">Valtech NL</span>
+  </a>
+  <span class="nav-sep">·</span>
+  <span class="nav-sub">AI Initiatieven</span>
+  <div class="nav-tabs">
+    <button class="nav-tab active" data-page="overview">Overzicht</button>
+    <button class="nav-tab" data-page="initiatieven">Alle initiatieven</button>
+  </div>
+  <div class="nav-search-wrap">
+    <input class="nav-search" id="global-search" type="text" placeholder="Zoek initiatieven..." autocomplete="off">
+  </div>
+</nav>
+
+<!-- ══════════ OVERZICHT ══════════ -->
+<div class="page active" id="page-overview">
+<div class="wrap">
+
+  <div class="hero">
+    <div class="hero-eye">Valtech NL · AI Initiatieven Repository</div>
+    <h1 class="hero-h1">Alles wat we doen met AI.<br><em>Op één plek.</em></h1>
+    <div class="hero-rule"></div>
+    <p class="hero-sub">Een centrale repository van alle AI initiatieven binnen Valtech NL — van wat we verkopen aan klanten tot hoe we onszelf verbeteren.</p>
+  </div>
+
+  <div class="stats-row" id="stats-row">
+    <!-- Dynamisch gevuld -->
+  </div>
+
+  <div class="gap"></div>
+
+  <!-- Dimensie cards -->
+  <div class="dim-grid">
+    <div class="dim-card" onclick="goTo('initiatieven','extern')">
+      <div class="dc-eye" style="color:var(--black)">Extern</div>
+      <div class="dc-title">Wat we verkopen aan klanten</div>
+      <div class="dc-sub">AI proposities, oplossingen en accelerators die we in de markt zetten</div>
+      <div class="dc-desc">AI-gedreven producten en diensten die we aanbieden aan klanten. Van kant-en-klare accelerators tot maatwerkoplossingen waarbij AI de primaire waardedrijver is.</div>
+      <div class="dc-div"></div>
+      <div class="dc-counts" id="ext-counts"></div>
+      <button class="dc-cta" style="color:var(--black)">Bekijk initiatieven →</button>
+    </div>
+    <div class="dim-card" onclick="goTo('initiatieven','intern')">
+      <div class="dc-eye" style="color:var(--red)">Intern</div>
+      <div class="dc-title">Hoe we onszelf verbeteren</div>
+      <div class="dc-sub">AI voor delivery, sales en operations binnen Valtech NL</div>
+      <div class="dc-desc">Initiatieven waarbij we AI inzetten om onze eigen processen te verbeteren. Sneller leveren, slimmer verkopen, kennis beter ontsluiten — allemaal intern gericht.</div>
+      <div class="dc-div"></div>
+      <div class="dc-counts" id="int-counts"></div>
+      <button class="dc-cta">Bekijk initiatieven →</button>
+    </div>
+  </div>
+
+  <!-- Journey overzicht -->
+  <div class="sec-hdr">
+    <span class="sec-label">Ontwikkel journey</span>
+    <button class="sec-link" onclick="goTo('initiatieven','all')">Alles bekijken →</button>
+  </div>
+  <div class="journey-visual">
+    <div class="journey-track" id="journey-bar"></div>
+    <div style="display:flex;gap:16px;margin-top:20px;padding-top:16px;border-top:0.5px solid var(--border)">
+      <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--mid)"><span style="width:8px;height:8px;border-radius:50%;background:var(--black);display:inline-block"></span>Extern</div>
+      <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--mid)"><span style="width:8px;height:8px;border-radius:50%;background:var(--red);display:inline-block"></span>Intern</div>
+      <div style="margin-left:auto;font-size:11px;color:var(--light)">Klik op een stap om te filteren</div>
+    </div>
+  </div>
+
+  <!-- Recente initiatieven -->
+  <div class="sec-hdr">
+    <span class="sec-label">Recente initiatieven</span>
+    <button class="sec-link" onclick="goTo('initiatieven','all')">Alle initiatieven →</button>
+  </div>
+  <div class="recent-grid" id="recent-grid"></div>
+
+</div>
+</div>
+
+<!-- ══════════ ALLE INITIATIEVEN ══════════ -->
+<div class="page" id="page-initiatieven">
+
+  <!-- Dim tabs — full width, flush to nav -->
+  <div class="dim-tabs">
+    <div class="dim-tab-wrap">
+      <button class="dim-tab active" data-dim="all" id="dtab-all">
+        <span class="dt-label">Alles</span>
+        <span class="dt-count" id="dtc-all"></span>
+      </button>
+      <button class="dim-tab" data-dim="extern" id="dtab-extern">
+        <span class="dt-label">Extern</span>
+        <span class="dt-count" id="dtc-extern"></span>
+      </button>
+      <button class="dim-tab" data-dim="intern" id="dtab-intern">
+        <span class="dt-label">Intern</span>
+        <span class="dt-count" id="dtc-intern"></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <!-- Domain sub-tabs: alleen bij intern -->
+    <div id="domain-subtabs" style="display:none;margin-bottom:1.5rem;border-bottom:0.5px solid var(--border);display:none">
+      <div class="domain-tabs" id="domain-tabs-inner"></div>
+    </div>
+
+    <!-- Status filter bar -->
+    <div class="status-bar">
+      <span class="filter-label">Status</span>
+      <div class="filter on" data-status="all">Alle statussen</div>
+      <div class="filter" data-status="idee">Idee</div>
+      <div class="filter" data-status="ontwikkeling">In ontwikkeling</div>
+      <div class="filter" data-status="pilot">Pilot</div>
+      <div class="filter" data-status="live">Live</div>
+      <div class="filter" data-status="hold">On hold</div>
+    </div>
+
+    <div id="detail-panel" class="detail-panel"></div>
+    <div id="init-output"></div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════════════
+// DATA — fictieve placeholder initiatieven
+// Velden: id, dim (extern|intern), domain (alleen intern),
+//         status (idee|ontwikkeling|pilot|live|hold),
+//         title, desc, detail, relevant, deck (url|null)
+// ══════════════════════════════════════════════════════════════
+const INITIATIEVEN = [
+  // ── EXTERN ────────────────────────────────────────────────
+  {
+    id:1, dim:'extern', domain:null, status:'live',
+    title:'AI Commerce Accelerator (GEAR 3.0)',
+    desc:'B2B Commercetools accelerator gebouwd met AI agents. Dekt de volledige B2B commerce journey.',
+    detail:'GEAR 3.0 is onze eerste accelerator die volledig is gebouwd met behulp van agentic AI. Beschikbaar voor alle Valtech markten wereldwijd. Incorporeert learnings van Lely, Ingersoll Rand en ERIKS.',
+    relevant:'B2B Commerce klanten die hun digitale handelsplatform willen moderniseren of versneld willen implementeren.',
+    deck:null
+  },
+  {
+    id:2, dim:'extern', domain:null, status:'pilot',
+    title:'AI-gedreven certificeringsoplossing',
+    desc:'Traditionele handmatige certificeringsprocessen omzetten naar een AI-aangedreven oplossing.',
+    detail:'Ontwikkeld in samenwerking met Bureau Veritas. AI automatiseert stappen in het certificeringsproces, vermindert fouten en versnelt doorlooptijden aanzienlijk.',
+    relevant:'Klanten in gereguleerde industrieën met handmatige compliance- of certificeringsprocessen.',
+    deck:null
+  },
+  {
+    id:3, dim:'extern', domain:null, status:'ontwikkeling',
+    title:'AI Design-to-Code workflow',
+    desc:'Van UX design naar productie front-end code met behulp van AI — dramatisch sneller en consistenter.',
+    detail:'Proof of concept met The Social Hub via Optimizely Opal. AI neemt het traject van design naar werkende front-end code grotendeels over, wat leidt tot fundamenteel andere snelheid en teamstructuur.',
+    relevant:'Klanten met omvangrijke front-end trajecten of frequente design-to-delivery cycli.',
+    deck:null
+  },
+  {
+    id:4, dim:'extern', domain:null, status:'idee',
+    title:'AI DXP Accelerator',
+    desc:'Versnelling van standaard DXP implementaties via een AI-gebouwde accelerator op basis van GEAR 3.0.',
+    detail:'Volgende accelerator in de pipeline. Richt zich op bread-and-butter DXP trajecten — ons meest voorkomende engagement type. Integreert de No Discovery aanpak van het global AI team.',
+    relevant:'Klanten die een DXP platform implementeren of migreren.',
+    deck:null
+  },
+  {
+    id:5, dim:'extern', domain:null, status:'idee',
+    title:'Salesforce AI Knowledge Experience',
+    desc:'Interactieve AI-laag bovenop Salesforce implementaties die gebruikers begeleidt in plaats van zoekresultaten geeft.',
+    detail:'Een multipage web app waarbij AI fungeert als interactieve gids door Discovery, Build en Run informatie. Schaalt expertise zonder dat headcount hoeft te groeien.',
+    relevant:'Klanten met Salesforce platforms die de adoptie en kennisdeling willen verbeteren.',
+    deck:null
+  },
+
+  // ── INTERN: DELIVERY ──────────────────────────────────────
+  {
+    id:6, dim:'intern', domain:'delivery', status:'pilot',
+    title:'Agentic Development Teams',
+    desc:'AI direct ingebouwd in delivery teams — van requirements tot deployment.',
+    detail:'Live PoCs bij Eriks, Ingersoll Rand en The Social Hub. Doel is de development snelheid drastisch te verhogen met agentic AI. De geleerde lessen worden uitgerold naar alle key client accounts.',
+    relevant:'Delivery leads en engineers op complexe software trajecten.',
+    deck:null
+  },
+  {
+    id:7, dim:'intern', domain:'delivery', status:'ontwikkeling',
+    title:'AI Delivery Playbook',
+    desc:'Documentatie en schaling van de agentic development aanpak naar een herhaalbaar model voor alle NL teams.',
+    detail:'Op basis van de PoCs bij clients wordt een playbook opgesteld dat elk Valtech NL delivery team kan toepassen. Dekt tooling, workflow, teamstructuur en de transitie naar AI-enabled delivery.',
+    relevant:'Alle delivery teams binnen Valtech NL.',
+    deck:null
+  },
+  {
+    id:8, dim:'intern', domain:'delivery', status:'idee',
+    title:'AI Code Review & Quality Gate',
+    desc:'Geautomatiseerde code review en kwaliteitscontrole via AI — sneller feedback, minder handmatig reviewwerk.',
+    detail:'AI analyseert pull requests op kwaliteit, security en consistency. Geeft directe, specifieke feedback zodat developers sneller kunnen doorwerken en reviews minder bottleneck worden.',
+    relevant:'Development teams die de kwaliteit willen verhogen zonder meer reviewcapaciteit.',
+    deck:null
+  },
+
+  // ── INTERN: SALES ─────────────────────────────────────────
+  {
+    id:9, dim:'intern', domain:'sales', status:'ontwikkeling',
+    title:'AI Pitch & Upsell Builder',
+    desc:'Client partners vullen een probleemstelling in — AI genereert een volledig engagement voorstel op basis van onze eigen historie.',
+    detail:'Een force multiplier voor client-facing teams. Gevoed door onze engagement history, capabilities, bestaande offerings en accelerators. Elk voorstel wordt slimmer met de tijd. Verkort de time-to-proposal en verbetert consistentie.',
+    relevant:'Client partners en account managers die snel sterke voorstellen willen maken.',
+    deck:null
+  },
+  {
+    id:10, dim:'intern', domain:'sales', status:'idee',
+    title:'AI Win/Loss Analyse',
+    desc:'AI analyseert gewonnen en verloren trajecten om patronen te identificeren en toekomstige kansen te verbeteren.',
+    detail:'Structurele analyse van sales data om te begrijpen waarom we winnen of verliezen. AI identificeert patronen in klanttype, teamsamenstelling, propositie en timing om de win-rate te verbeteren.',
+    relevant:'Sales leads en management die de commerciële effectiviteit willen vergroten.',
+    deck:null
+  },
+  {
+    id:11, dim:'intern', domain:'sales', status:'idee',
+    title:'Automatische Proposal Generator',
+    desc:'Van briefing naar een volledig opgemaakt proposal document — AI doet het zware werk.',
+    detail:'Op basis van een intake stelt AI een volledig proposal op inclusief aanpak, team, tijdlijn en pricing kaders. Reduceert de tijd om een proposal te schrijven van dagen naar uren.',
+    relevant:'Business developers en client partners bij complexe offertetrajecten.',
+    deck:null
+  },
+
+  // ── INTERN: OPERATIONS ────────────────────────────────────
+  {
+    id:12, dim:'intern', domain:'operations', status:'ontwikkeling',
+    title:'Client Engagement Hub',
+    desc:'Centrale hub waarbij AI de juiste client context, engagement historie en aanbevelingen interactief oppervlakt.',
+    detail:'Een levend systeem dat onze clients, capabilities en historie kent — en de juiste informatie op het juiste moment toont. Onderbouwt zowel de Pitch Builder als de kennishubs.',
+    relevant:'Iedereen die met clients werkt en snel de juiste context nodig heeft.',
+    deck:null
+  },
+  {
+    id:13, dim:'intern', domain:'operations', status:'idee',
+    title:'Interne Salesforce Kennishub',
+    desc:'AI-geleide interactieve kennislaag voor onze Salesforce practice — geen zoekresultaten maar een interactieve gids.',
+    detail:'Een multipage web app per platform en engagement type. AI begeleidt gebruikers naar de juiste informatie via contextuele prompts. Schaalt kennis zonder dat headcount groeit.',
+    relevant:'Consultants en delivery teams die werken met Salesforce.',
+    deck:null
+  },
+  {
+    id:14, dim:'intern', domain:'operations', status:'idee',
+    title:'AI Onboarding Assistent',
+    desc:'Nieuwe medewerkers sneller productief via een AI-assistent die Valtech-specifieke kennis en processen uitlegt.',
+    detail:'Een conversationele AI die nieuwe medewerkers door de eerste weken begeleidt. Beantwoordt vragen over processen, tooling, klanten en de NL organisatie — 24/7 beschikbaar.',
+    relevant:'HR, People & Culture en alle nieuwe medewerkers binnen Valtech NL.',
+    deck:null
+  },
+];
+
+// ══════════════════════════════════════════════════════════════
+// CONFIG
+// ══════════════════════════════════════════════════════════════
+const STATUS_CFG = {
+  idee:        {label:'Idee',           cls:'b-idee',        desc:'Concept — nog niet gestart'},
+  ontwikkeling:{label:'In ontwikkeling',cls:'b-ontwikkeling',desc:'Actief gebouwd of uitgewerkt'},
+  pilot:       {label:'Pilot',          cls:'b-pilot',       desc:'Getest met een beperkte groep'},
+  live:        {label:'Live',           cls:'b-live',        desc:'Volledig operationeel'},
+  hold:        {label:'On hold',        cls:'b-hold',        desc:'Gepauzeerd'},
+};
+
+const STATUS_ORDER = ['live','pilot','ontwikkeling','idee','hold'];
+
+const DOMAIN_CFG = {
+  delivery:   'Delivery',
+  sales:      'Sales',
+  operations: 'Operations',
+};
+
+// ══════════════════════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════════════════════
+let activeDim    = 'all';
+let activeDomain = 'all';
+let activeStatus = 'all';
+
+// ══════════════════════════════════════════════════════════════
+// NAV
+// ══════════════════════════════════════════════════════════════
+document.querySelectorAll('.nav-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + tab.dataset.page).classList.add('active');
+    closeDetail(); window.scrollTo(0,0);
+  });
+});
+
+function goTo(page, dim) {
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.page === page));
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  if (dim && page === 'initiatieven') {
+    setDim(dim === 'extern' ? 'extern' : dim === 'intern' ? 'intern' : 'all');
+  }
+  window.scrollTo(0,0);
+}
+
+// ══════════════════════════════════════════════════════════════
+// FILTER LOGIC
+// ══════════════════════════════════════════════════════════════
+function setDim(dim) {
+  activeDim = dim;
+  activeDomain = 'all';
+  // Update dim tabs
+  document.querySelectorAll('.dim-tab').forEach(t => t.classList.toggle('active', t.dataset.dim === dim));
+  renderDomainSubtabs();
+  renderTabCounts();
+  renderInitiatieven();
+}
+
+function renderTabCounts() {
+  const total = INITIATIEVEN.length;
+  const ext   = INITIATIEVEN.filter(i => i.dim === 'extern').length;
+  const int   = INITIATIEVEN.filter(i => i.dim === 'intern').length;
+  const el = (id, val) => { const e = document.getElementById(id); if(e) e.textContent = val; };
+  el('dtc-all', total); el('dtc-extern', ext); el('dtc-intern', int);
+}
+
+function renderDomainSubtabs() {
+  const wrap  = document.getElementById('domain-subtabs');
+  const inner = document.getElementById('domain-tabs-inner');
+  if (activeDim !== 'intern') { wrap.style.display = 'none'; return; }
+  wrap.style.display = 'block';
+  inner.innerHTML = `<button class="domain-tab active" data-domain="all">Alle domeinen</button>
+    ${Object.entries(DOMAIN_CFG).map(([k,v]) => {
+      const n = INITIATIEVEN.filter(i => i.dim==='intern' && i.domain===k).length;
+      return `<button class="domain-tab" data-domain="${k}">${v} (${n})</button>`;
+    }).join('')}`;
+  inner.querySelectorAll('.domain-tab').forEach(t => {
+    t.addEventListener('click', () => {
+      activeDomain = t.dataset.domain;
+      inner.querySelectorAll('.domain-tab').forEach(x => x.classList.toggle('active', x.dataset.domain === activeDomain));
+      closeDetail(); renderInitiatieven();
+    });
+  });
+}
+
+document.querySelectorAll('.dim-tab').forEach(t => {
+  t.addEventListener('click', () => { setDim(t.dataset.dim); closeDetail(); });
+});
+
+document.querySelectorAll('[data-status]').forEach(f => {
+  f.addEventListener('click', () => {
+    activeStatus = f.dataset.status;
+    document.querySelectorAll('[data-status]').forEach(x => x.classList.toggle('on', x.dataset.status === activeStatus));
+    closeDetail(); renderInitiatieven();
+  });
+});
+
+function filteredList() {
+  return INITIATIEVEN.filter(i => {
+    if (activeDim !== 'all' && i.dim !== activeDim) return false;
+    if (activeDomain !== 'all' && i.domain !== activeDomain) return false;
+    if (activeStatus !== 'all' && i.status !== activeStatus) return false;
+    if (searchQuery && !matchesSearch(i)) return false;
+    return true;
+  });
+}
+
+// ══════════════════════════════════════════════════════════════
+// RENDER INITIATIEVEN — gegroepeerd op status
+// ══════════════════════════════════════════════════════════════
+function badge(status) {
+  const c = STATUS_CFG[status];
+  return `<span class="badge ${c.cls}">${c.label}</span>`;
+}
+
+function dimBadge(dim) {
+  return `<span class="dim-badge dim-${dim}">${dim === 'extern' ? 'Extern' : 'Intern'}</span>`;
+}
+
+function makeCard(item) {
+  const d = document.createElement('div');
+  d.className = 'icard';
+  const accentColor = item.dim === 'extern' ? 'var(--black)' : 'var(--red)';
+  d.style.borderLeft = `3px solid ${accentColor}`;
+  const domainStr = item.domain ? `<div class="icard-domain">${DOMAIN_CFG[item.domain]}</div>` : '';
+  d.innerHTML = `
+    <div class="icard-top">
+      <div class="icard-badges">${dimBadge(item.dim)}${badge(item.status)}</div>
+    </div>
+    <div class="icard-title">${item.title}</div>
+    ${domainStr}
+    <div class="icard-desc">${item.desc}</div>
+    <div class="icard-more">Meer info →</div>`;
+  d.addEventListener('click', () => openDetail(item.id));
+  return d;
+}
+
+function renderInitiatieven() {
+  const wrap = document.getElementById('init-output');
+  wrap.innerHTML = '';
+  const list = filteredList();
+
+  if (!list.length) {
+    wrap.innerHTML = `<div class="empty-state"><strong>Geen initiatieven gevonden</strong>Pas de filters aan om initiatieven te zien.</div>`;
+    return;
+  }
+
+  STATUS_ORDER.forEach(status => {
+    const group = list.filter(i => i.status === status);
+    if (!group.length) return;
+    const cfg = STATUS_CFG[status];
+    const sec = document.createElement('div');
+    sec.className = 'status-group';
+    const hdr = document.createElement('div');
+    hdr.className = 'sg-hdr';
+    hdr.innerHTML = `<span class="sg-title">${cfg.label}</span><span class="sg-count">${group.length} initiatief${group.length > 1 ? 'en' : ''}</span><span class="sg-desc">${cfg.desc}</span>`;
+    sec.appendChild(hdr);
+    const grid = document.createElement('div');
+    grid.className = 'icard-grid';
+    group.forEach(item => grid.appendChild(makeCard(item)));
+    sec.appendChild(grid);
+    wrap.appendChild(sec);
+  });
+}
+
+// ══════════════════════════════════════════════════════════════
+// DETAIL PANEL
+// ══════════════════════════════════════════════════════════════
+function openDetail(id) {
+  const item = INITIATIEVEN.find(i => i.id === id);
+  const panel = document.getElementById('detail-panel');
+  const domainStr = item.domain ? ` · ${DOMAIN_CFG[item.domain]}` : '';
+  const dpAccent = item.dim === 'extern' ? 'var(--black)' : 'var(--red)';
+  panel.style.borderTop = `3px solid ${dpAccent}`;
+  panel.innerHTML = `
+    <div class="dp-hdr">
+      <div>
+        <div class="dp-top-row">
+          ${dimBadge(item.dim)}
+          ${badge(item.status)}
+          ${item.domain ? `<span style="font-size:10px;color:var(--mid);text-transform:uppercase;letter-spacing:0.06em">${DOMAIN_CFG[item.domain]}</span>` : ''}
+        </div>
+        <div class="dp-title">${item.title}</div>
+      </div>
+      <button class="dp-close" onclick="closeDetail()">Sluiten ✕</button>
+    </div>
+
+    <div class="dp-grid">
+      <div class="dp-meta"><div class="dp-meta-l">Dimensie</div><div class="dp-meta-v">${item.dim === 'extern' ? 'Extern' : 'Intern'}${domainStr}</div></div>
+      <div class="dp-meta"><div class="dp-meta-l">Status</div><div class="dp-meta-v">${STATUS_CFG[item.status].label}</div></div>
+      <div class="dp-meta"><div class="dp-meta-l">Case deck</div><div class="dp-meta-v">${item.deck ? 'Beschikbaar' : 'Nog niet beschikbaar'}</div></div>
+    </div>
+
+    <div class="dp-body">${item.detail}</div>
+
+    <div class="dp-section">
+      <div class="dp-section-l">Relevant voor</div>
+      <p>${item.relevant}</p>
+    </div>
+
+    ${item.deck
+      ? `<a class="dp-deck-link" href="${item.deck}" target="_blank" rel="noopener">📄 Bekijk case deck ↗</a>`
+      : `<p class="dp-deck-none">Nog geen case deck beschikbaar — voeg een link toe wanneer gereed.</p>`}
+  `;
+  panel.classList.add('open');
+  panel.scrollIntoView({ behavior:'smooth', block:'nearest' });
+}
+
+function closeDetail() { document.getElementById('detail-panel').classList.remove('open'); }
+
+// ══════════════════════════════════════════════════════════════
+// OVERVIEW — stats, counts, journey bar, recent
+// ══════════════════════════════════════════════════════════════
+function renderOverview() {
+  // Stats row
+  const total    = INITIATIEVEN.length;
+  const extern   = INITIATIEVEN.filter(i => i.dim === 'extern').length;
+  const intern   = INITIATIEVEN.filter(i => i.dim === 'intern').length;
+  const live     = INITIATIEVEN.filter(i => i.status === 'live').length;
+  const pilot    = INITIATIEVEN.filter(i => i.status === 'pilot').length;
+
+  document.getElementById('stats-row').innerHTML = `
+    <div class="stat"><div class="stat-n">${total}</div><div class="stat-l">Totaal initiatieven</div></div>
+    <div class="stat"><div class="stat-n">${extern}</div><div class="stat-l">Extern</div></div>
+    <div class="stat"><div class="stat-n">${intern}</div><div class="stat-l">Intern</div></div>
+    <div class="stat"><div class="stat-n">${live + pilot}</div><div class="stat-l">Live of in pilot</div></div>`;
+
+  // Dimensie counts
+  function countStr(dim) {
+    const items = INITIATIEVEN.filter(i => i.dim === dim);
+    return STATUS_ORDER.filter(s => items.filter(i => i.status === s).length > 0)
+      .map(s => {
+        const n = items.filter(i => i.status === s).length;
+        return `<div><div class="dc-cn">${n}</div><div class="dc-cl">${STATUS_CFG[s].label}</div></div>`;
+      }).join('');
+  }
+  document.getElementById('ext-counts').innerHTML = countStr('extern');
+  document.getElementById('int-counts').innerHTML = countStr('intern');
+
+  // Journey visualisatie
+  const JOURNEY_ORDER = ['idee','ontwikkeling','pilot','live','hold'];
+  document.getElementById('journey-bar').innerHTML = JOURNEY_ORDER.map((s, idx) => {
+    const items = INITIATIEVEN.filter(i => i.status === s);
+    const n = items.length;
+    const hasItems = n > 0;
+    // Dots per item (extern=black, intern=red)
+    const dots = items.map(i =>
+      `<span class="jn-dot dot-${i.dim}" title="${i.title}" onclick="event.stopPropagation();goToDetail(${i.id})"></span>`
+    ).join('');
+    return `<div class="journey-step ${hasItems ? 'has-items' : ''}" onclick="${hasItems ? `goTo('initiatieven','all');setStatusFilter('${s}')` : ''}">
+      <div class="jn-circle">${n > 0 ? n : ''}</div>
+      <div class="jn-label">${STATUS_CFG[s].label}</div>
+      <div class="jn-dots">${dots}</div>
+    </div>`;
+  }).join('');
+
+  // Recent
+  document.getElementById('recent-grid').innerHTML = INITIATIEVEN.slice(0, 6).map(item => {
+    const domStr = item.domain ? `<span class="dim-badge dim-intern" style="font-size:9px">${DOMAIN_CFG[item.domain]}</span>` : '';
+    const rAccent = item.dim === 'extern' ? 'var(--black)' : 'var(--red)';
+    return `<div class="rec-card" onclick="goToDetail(${item.id})" style="border-left:3px solid ${rAccent}">
+      <div class="rec-top">
+        <div class="rec-title">${item.title}</div>
+        ${badge(item.status)}
+      </div>
+      <div class="rec-cats">${dimBadge(item.dim)}${domStr}</div>
+      <div class="rec-desc">${item.desc}</div>
+    </div>`;
+  }).join('');
+}
+
+function setStatusFilter(status) {
+  activeStatus = status;
+  document.querySelectorAll('[data-status]').forEach(f => f.classList.toggle('on', f.dataset.status === status));
+  // Highlight active step on journey
+  document.querySelectorAll('.journey-step').forEach(s => {
+    const isActive = s.querySelector('.jn-label') && 
+      s.querySelector('.jn-label').textContent === STATUS_CFG[status]?.label;
+    s.classList.toggle('active-filter', isActive);
+  });
+  renderInitiatieven();
+}
+
+function goToDetail(id) {
+  goTo('initiatieven', 'all');
+  setTimeout(() => openDetail(id), 50);
+}
+
+// ══════════════════════════════════════════════════════════════
+// ZOEKFUNCTIE — structuur klaar, query filtering ingebouwd
+// ══════════════════════════════════════════════════════════════
+let searchQuery = '';
+
+function matchesSearch(item) {
+  if (!searchQuery) return true;
+  const q = searchQuery.toLowerCase();
+  return [item.title, item.desc, item.detail, item.relevant, item.domain || '']
+    .some(field => field && field.toLowerCase().includes(q));
+}
+
+document.getElementById('global-search').addEventListener('input', e => {
+  searchQuery = e.target.value.trim();
+  // Als er gezocht wordt: navigeer naar initiatieven pagina
+  if (searchQuery) {
+    goTo('initiatieven', activeDim);
+  }
+  renderInitiatieven();
+});
+
+// ══════════════════════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════════════════════
+renderOverview();
+renderTabCounts();
+renderDomainSubtabs();
+renderInitiatieven();
+</script>
+</body>
+</html>
